@@ -530,7 +530,8 @@
     v.innerHTML = '<div class="f-head"><div><h2>📄 Fiche de révision</h2><div class="f-sub">Tout le module sur une feuille A4 recto-verso : cours, méthodes pas à pas, commandes Cisco et pièges. Les sigles sont expliqués dans la dernière section.</div>' +
       '<div class="f-sub no-print">Pour imprimer (depuis Chrome ou Edge) : format A4, marges par défaut, échelle 100 %, recto-verso, « En-têtes et pieds de page » décoché. À l’écran : clique sur une section du sommaire, ou Ctrl+F pour chercher un mot.</div></div>' +
       '<div class="no-print"><button class="btn" onclick="window.print()">🖨 Imprimer / PDF</button></div></div>' +
-      (window.FICHE_INDEX_HTML || '') + '<div class="f-toc no-print">' + toc + '</div><div class="fiche-grid">' + (window.FICHE || '') + '</div>';
+      (window.FICHE_INDEX_HTML || '') + '<div class="f-toc no-print">' + toc + '</div><div class="fiche-grid">' + (window.FICHE_RECTO || window.FICHE || '') + '</div>' +
+      (window.FICHE_VERSO ? '<div class="fiche-grid f-grid-verso">' + window.FICHE_VERSO + '</div>' : '');
     v.querySelectorAll('.f-toc-it, .f-ix').forEach(function (b) { b.onclick = function () { var t = document.getElementById('f-' + b.dataset.f); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
     $('main').scrollTop = 0;
   }

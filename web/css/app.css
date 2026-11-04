@@ -302,27 +302,28 @@ button { font-family: inherit; }
   .wrap { max-width: none; padding: 0; }
   .f-head { display: none; }
   .f-print-only { display: inline; }
-  /* coupure nette : recto = sections 1 à 15, verso = 16 à 29 (à revérifier si le contenu change) */
-  #f-dhcp { break-before: column; }
-  .f-head h2 { color: #000; font: 700 8.5pt Arial, Helvetica, sans-serif; display: inline; }
-  .f-sub { color: #000; font: 6pt Arial, Helvetica, sans-serif; display: inline; margin-left: 2mm; }
+  /* le verso commence toujours en haut de la 2e face */
+  .f-grid-verso { break-before: page; }
+  .f-head h2 { color: #000; font: 700 9.01pt Arial, Helvetica, sans-serif; display: inline; }
+  .f-sub { color: #000; font: 6.36pt Arial, Helvetica, sans-serif; display: inline; margin-left: 2mm; }
   .fiche-grid { column-count: 3; column-width: auto; column-gap: 2.6mm; column-fill: auto; }
   .f-sec { background: #fff; border: .5pt solid #666; border-radius: 1.5pt; color: #000; padding: 1.2pt 2.6pt 1.6pt; margin-bottom: 1.8pt;
-    font: 6pt/1.16 Arial, Helvetica, sans-serif; break-inside: auto; }
+    font: 6.36pt/1.16 Arial, Helvetica, sans-serif; break-inside: auto; }
   /* titres en bandeau noir : on repère les sections d'un coup d'œil (couleurs imprimées même sans « graphiques d'arrière-plan ») */
-  .f-sec h4 { color: #fff; background: #000; font: 700 6.6pt/1.25 Arial, Helvetica, sans-serif; letter-spacing: 0; margin: -1.2pt -2.6pt .8pt; padding: .2pt 2.6pt; break-after: avoid;
+  .f-sec h4 { color: #fff; background: #000; font: 700 7pt/1.25 Arial, Helvetica, sans-serif; letter-spacing: 0; margin: -1.2pt -2.6pt .8pt; padding: .2pt 2.6pt; break-after: avoid;
     -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .f-index { font: 6pt/1.22 Arial, Helvetica, sans-serif; color: #000; border: 1pt solid #000; border-radius: 1.5pt; padding: 1pt 3pt; margin: 0 0 1.6pt; background: #fff; }
+  .f-index { font: 6.36pt/1.22 Arial, Helvetica, sans-serif; color: #000; border: 1pt solid #000; border-radius: 1.5pt; padding: 1pt 3pt; margin: 0 0 1.6pt; background: #fff; }
   .f-index .f-ix { white-space: nowrap; }
   .f-index .f-ix b, .f-index > b { color: #000; }
   .f-sec.f-warn { border: 1pt solid #000; background: #fff; }
   .f-sec.f-warn h4 { color: #fff; }
   .f-sec b { font-weight: 700; color: #000; }
-  .f-sec code { background: #fff; border: none; color: #000; font: 700 5.8pt Consolas, "Courier New", monospace; padding: 0; white-space: normal; overflow-wrap: anywhere; }
-  .f-sec table { font-size: 5.8pt; margin: .8pt 0; break-inside: avoid; }
+  .f-sec code { background: #fff; border: none; color: #000; font: 700 6.15pt Consolas, "Courier New", monospace; padding: 0; white-space: normal; overflow-wrap: anywhere; }
+  .f-sec table { font-size: 6.15pt; margin: .8pt 0; break-inside: avoid; }
   .f-sec td, .f-sec th { border: .4pt solid #888; padding: .2pt 1.6pt; line-height: 1.15; }
   .f-sec th { font-weight: 700; }
-  .f-sec .f-gloss { font-size: 5.7pt; line-height: 1.18; }
+  .f-sec .f-gloss { font-size: 6.04pt; line-height: 1.18; }
+  .f-sec .demo { background: #fff; color: #000; border: .4pt solid #888; border-radius: 0; font: 5.94pt/1.15 Consolas, "Courier New", monospace; padding: .8pt 2pt; margin: 1pt 0; white-space: pre-wrap; }
 }
 
 /* ---------- Niveaux de difficulté ---------- */
