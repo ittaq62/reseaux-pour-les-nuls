@@ -283,18 +283,33 @@ button { font-family: inherit; }
 .f-sec.f-warn h4 { color: var(--red-soft); }
 .f-sec table { border-collapse: collapse; width: 100%; font-size: .8rem; margin: 4px 0; }
 .f-sec td, .f-sec th { border: 1px solid var(--border); padding: 2px 6px; }
+.f-sec .f-gloss { font-size: .8rem; }
+.f-sec code { white-space: normal; overflow-wrap: anywhere; }
+.f-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 16px; }
+.f-toc-it { background: var(--panel); border: 1px solid var(--border); color: var(--text-2); border-radius: 14px; padding: 4px 11px; font: inherit; font-size: .76rem; cursor: pointer; }
+.f-toc-it:hover, .f-toc-it:focus { border-color: var(--cyan); color: var(--text); outline: none; }
 @media print {
-  @page { margin: 9mm; }
+  /* une feuille A4 recto-verso : 3 colonnes serrées, Arial pour un rendu identique sur toutes les machines */
+  @page { size: A4 portrait; margin: 5mm; }
   body { display: block; background: #fff !important; color: #000; }
   #sidebar, #burger, .no-print, #toast { display: none !important; }
   #main { height: auto; overflow: visible; }
   .wrap { max-width: none; padding: 0; }
-  .fiche-grid { column-count: 2; column-width: auto; column-gap: 5mm; }
-  .f-sec { background: #fff; border: 1px solid #888; color: #000; padding: 4px 7px; margin-bottom: 5px; font-size: 7.6pt; line-height: 1.35; }
-  .f-sec h4 { color: #000; font-size: 8.2pt; }
-  .f-sec code { background: #fff; border: none; color: #000; font-weight: 700; padding: 0; }
-  .f-head h2 { color: #000; font-size: 13pt; }
-  .f-sub { color: #333; font-size: 7.5pt; }
+  .f-head { margin: 0 0 1.5mm; display: block; }
+  .f-head h2 { color: #000; font: 700 8.5pt Arial, Helvetica, sans-serif; display: inline; }
+  .f-sub { color: #000; font: 6pt Arial, Helvetica, sans-serif; display: inline; margin-left: 2mm; }
+  .fiche-grid { column-count: 3; column-width: auto; column-gap: 2.6mm; column-fill: auto; }
+  .f-sec { background: #fff; border: .5pt solid #666; border-radius: 1.5pt; color: #000; padding: 1.2pt 2.6pt 1.6pt; margin-bottom: 1.8pt;
+    font: 6pt/1.17 Arial, Helvetica, sans-serif; break-inside: auto; }
+  .f-sec h4 { color: #000; font: 700 6.6pt/1.25 Arial, Helvetica, sans-serif; letter-spacing: 0; margin: 0 0 .8pt; border-bottom: .5pt solid #999; break-after: avoid; }
+  .f-sec.f-warn { border: 1pt solid #000; background: #fff; }
+  .f-sec.f-warn h4 { color: #000; }
+  .f-sec b { font-weight: 700; color: #000; }
+  .f-sec code { background: #fff; border: none; color: #000; font: 700 5.8pt Consolas, "Courier New", monospace; padding: 0; white-space: normal; overflow-wrap: anywhere; }
+  .f-sec table { font-size: 5.8pt; margin: .8pt 0; break-inside: avoid; }
+  .f-sec td, .f-sec th { border: .4pt solid #888; padding: .2pt 1.6pt; line-height: 1.15; }
+  .f-sec th { font-weight: 700; }
+  .f-sec .f-gloss { font-size: 5.7pt; line-height: 1.18; }
 }
 
 /* ---------- Niveaux de difficulté ---------- */
