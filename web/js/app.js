@@ -75,7 +75,7 @@
     MODULES.forEach(function (m) {
       allQ(m).forEach(function (q, i) {
         var s = state.done[q.id];
-        rows.push([m.num + ' ' + m.titre, i < m.questions.length ? 'classique' : 'niveaux', lvlInfo(q.lvl).name, 'Q' + (i + 1) + ' ' + stripTags(q.q).slice(0, 80), q.type, s === 'ok' ? 'réussie' : s === 'bypass' ? 'passée (réponse vue)' : 'à faire', state.tries[q.id] || 0, state.hints[q.id] || 0]);
+        rows.push([(m.label || m.num) + ' ' + m.titre, i < m.questions.length ? 'classique' : 'niveaux', lvlInfo(q.lvl).name, 'Q' + (i + 1) + ' ' + stripTags(q.q).slice(0, 80), q.type, s === 'ok' ? 'réussie' : s === 'bypass' ? 'passée (réponse vue)' : 'à faire', state.tries[q.id] || 0, state.hints[q.id] || 0]);
       });
     });
     return rows.map(function (r) { return r.map(function (c) { c = String(c); return /[;"\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(';'); }).join('\r\n');
@@ -147,7 +147,7 @@
       var p = modProgress(m);
       var it = document.createElement('div');
       it.className = 'mod-item' + (m.id === activeId ? ' active' : '');
-      it.innerHTML = '<span class="mi-num">' + m.num + '</span><span class="mi-icon">' + m.icon + '</span><span class="mi-txt">' + m.titre +
+      it.innerHTML = '<span class="mi-num">' + (m.label || m.num) + '</span><span class="mi-icon">' + m.icon + '</span><span class="mi-txt">' + m.titre +
         '<span class="mi-sub">' + m.sous + '</span></span><span class="mi-state' + (p.complete ? ' done' : '') + '">' + (p.complete ? '✔' : p.total ? (p.ok + p.bypass) + '/' + p.total : '—') + '</span>';
       it.onclick = function () { go('#/m/' + m.id); $('sidebar').classList.remove('open'); };
       list.appendChild(it);
@@ -220,7 +220,7 @@
       var p = modProgress(m);
       var pt = qlist(m).filter(function (q) { return q.type === 'pt'; }).length;
       var xl = qlist(m).filter(function (q) { return q.type === 'grid'; }).length;
-      html += '<div class="home-card" data-id="' + m.id + '"><div class="hc-top"><span class="hc-icon">' + m.icon + '</span><span class="hc-num">Module ' + m.num + '</span></div>' +
+      html += '<div class="home-card" data-id="' + m.id + '"><div class="hc-top"><span class="hc-icon">' + m.icon + '</span><span class="hc-num">Module ' + (m.label || m.num) + '</span></div>' +
         '<h3>' + m.titre + '</h3><p>' + m.sous + '</p><div class="hc-tags"><span class="tag">' + p.total + ' questions</span>' +
         (pt ? '<span class="tag pt">' + pt + ' labo' + (pt > 1 ? 's' : '') + ' PT</span>' : '') + (xl ? '<span class="tag xl">' + xl + ' Excel</span>' : '') +
         '</div><div class="hc-prog"><div class="hc-fill' + (p.complete ? ' full' : '') + '" style="width:' + (p.total ? Math.round(100 * (p.ok + p.bypass) / p.total) : 0) + '%"></div></div></div>';
@@ -249,7 +249,7 @@
     renderSidebar(id);
     var p = modProgress(m);
     var v = $('view');
-    v.innerHTML = '<div class="mod-head"><span class="mh-icon">' + m.icon + '</span><div><h2>Module ' + m.num + ' — ' + m.titre + '</h2><div class="mh-sub">' + m.sous + '</div></div></div>' +
+    v.innerHTML = '<div class="mod-head"><span class="mh-icon">' + m.icon + '</span><div><h2>Module ' + (m.label || m.num) + ' — ' + m.titre + '</h2><div class="mh-sub">' + m.sous + '</div></div></div>' +
       (m.source ? '<div class="mod-src">D’après tes supports : <b>' + m.source + '</b></div>' : '') +
       '<div class="tabs"><button class="tab' + (tab === 'cours' ? ' active' : '') + '" data-t="cours">📖 Cours</button>' +
       '<button class="tab' + (tab === 'quiz' ? ' active' : '') + '" data-t="quiz">🎯 Questions <span class="badge">' + (p.ok + p.bypass) + '/' + p.total + '</span></button></div><div id="tabBody"></div>';
